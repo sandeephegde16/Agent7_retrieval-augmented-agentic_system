@@ -1,0 +1,31 @@
+[ui] accepted chat request 48816e6d-7865-4e6a
+══════════════════════════════════════════════════════════════════════════════
+run c16b3cb6  ─  query: Index the file papers/attention.md and tell me what the three key
+contributions of the Transformer architecture are according to this
+paper.
+══════════════════════════════════════════════════════════════════════════════
+[mcp] loaded 12 tools: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file', 'index_document', 'index_directory', 'search_knowledge']
+─── iter 1 ─────────────────────────────────────────────
+[memory.read]   6 hits
+[perception]    ○ g:2280de0e — Index the file papers/attention.md
+[perception]    ○ g:9a21eddf — Identify and summarize the three key contributions of the Transformer architecture from the paper
+[decision]      TOOL_CALL: index_document({"path": "papers/attention.md"})
+[action]        → {   "path": "papers/attention.md",   "source": "sandbox:papers/attention.md",   "chunks_indexed": 3,   "chunk_size": 400,   "overlap": 80 }
+─── iter 2 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:2280de0e — Index the file papers/attention.md
+[perception]    ○ g:9a21eddf — Identify and summarize the three key contributions of the Transformer architecture from the paper  attach=art:fbfbfc51df9e8226
+[attach]        art:fbfbfc51df9e8226 (260092 bytes)
+[decision]      ANSWER: According to the paper "Attention Is All You Need," the Transformer architecture introduces three key contributions:
+1.  **Dispensing with Recurrence and Convolutions:** Unlike dominant sequence tran...
+─── iter 3 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:2280de0e — Index the file papers/attention.md
+[perception]    ✓ g:9a21eddf — Identify and summarize the three key contributions of the Transformer architecture from the paper
+[done] all 2 goals satisfied
+══════════════════════════════════════════════════════════════════════════════
+FINAL: According to the paper "Attention Is All You Need," the Transformer architecture introduces three key contributions:
+1.  **Dispensing with Recurrence and Convolutions:** Unlike dominant sequence transduction models that rely on complex recurrent or convolutional neural networks, the Transformer is based solely on attention mechanisms.
+2.  **Superior Quality and Performance:** Experiments on machine translation tasks demonstrate that the Transformer model achieves superior quality, establishing new state-of-the-art BLEU scores (e.g., 41.8 on WMT 2014 English-to-French) while outperforming existing best models.
+3.  **Efficiency and Parallelization:** The architecture is significantly more parallelizable and requires much less time to train compared to previous models, achieving high-quality results with a fraction of the training costs.
+══════════════════════════════════════════════════════════════════════════════

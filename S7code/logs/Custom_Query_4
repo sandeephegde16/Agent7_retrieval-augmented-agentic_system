@@ -1,0 +1,29 @@
+[ui] accepted chat request eb97f991-ba37-4848
+══════════════════════════════════════════════════════════════════════════════
+run 35cd775e  ─  query: In the four-role agent design, what does each role own, and what failure does this separation prevent?
+══════════════════════════════════════════════════════════════════════════════
+[mcp] loaded 12 tools: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file', 'index_document', 'index_directory', 'search_knowledge']
+─── iter 1 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ○ g:9904d075 — Identify the four roles, their ownership responsibilities, and the specific failure mode their separation prevents by querying the relevant documents.
+[perception]    ○ g:9fd25095 — Synthesize the findings into an explanation of the four-role agent design.
+[decision]      ANSWER: The four-role agent design decomposes complex tasks into four distinct responsibilities to prevent the performance degradation that occurs when a single LLM call attempts to manage too many concerns s...
+─── iter 2 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:9904d075 — Identify the four roles, their ownership responsibilities, and the specific failure mode their separation prevents by querying the relevant documents.
+[perception]    ○ g:9fd25095 — Synthesize the findings into an explanation of the four-role agent design.
+[decision]      ANSWER: The four-role agent design decomposes complex tasks into specialized responsibilities to prevent the performance degradation that occurs when a single LLM call attempts to handle too many concerns sim...
+─── iter 3 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:9904d075 — Identify the four roles, their ownership responsibilities, and the specific failure mode their separation prevents by querying the relevant documents.
+[perception]    ✓ g:9fd25095 — Synthesize the findings into an explanation of the four-role agent design.
+[done] all 2 goals satisfied
+══════════════════════════════════════════════════════════════════════════════
+FINAL: The four-role agent design decomposes complex tasks into specialized responsibilities to prevent the performance degradation that occurs when a single LLM call attempts to handle too many concerns simultaneously. By splitting the work, the system avoids common failures such as conflating goals, hallucinating state, or exceeding context limits.
+Each role owns a specific, narrow responsibility:
+*   **Memory:** Owns the "What is true?" question. It acts as a service for storing and retrieving typed records (facts, preferences, tool outcomes). By performing classification at write-time, it ensures that future reads remain cheap and deterministic.
+*   **Perception:** Owns the "What do I want to do, and what is still open?" question. It evaluates the current state, history, and memory hits to maintain goals and determine completion status.
+*   **Decision:** Owns the "What is the next move?" question. It is responsible for choosing exactly one action—either a final answer or a specific tool call—based on the current goal.
+*   **Action:** Owns the "Do it" responsibility. It is a pure dispatch layer that executes tools without adding "intelligence" or hidden logic, ensuring that the execution remains predictable.
+This separation is reinforced by **typed contracts** (typically Pydantic models) at every boundary. These contracts ensure that data flowing between roles is validated, preventing silent failures and providing clear documentation of the system's state. By keeping each role within a manageable complexity envelope, the design ensures that the model remains reliable and the architecture remains auditable.
+══════════════════════════════════════════════════════════════════════════════

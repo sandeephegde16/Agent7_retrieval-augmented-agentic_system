@@ -1,0 +1,10 @@
+mcp[cli]
+fastapi>=0.110
+uvicorn[standard]>=0.27
+httpx
+ddgs
+tavily-python
+crawl4ai
+python-dotenv
+pytest
+pytest-asyncio

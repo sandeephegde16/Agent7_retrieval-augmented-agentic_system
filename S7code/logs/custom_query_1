@@ -1,0 +1,41 @@
+[ui] accepted chat request 43ad0679-e092-4aff
+══════════════════════════════════════════════════════════════════════════════
+run f48c3697  ─  query: When should dense vectors be preferred over BM25-style retrieval, and why is it recommended to combine both?
+══════════════════════════════════════════════════════════════════════════════
+[mcp] loaded 12 tools: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file', 'index_document', 'index_directory', 'search_knowledge']
+─── iter 1 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ○ g:e15ba8f7 — Synthesize an answer regarding when to use dense vectors over BM25 and why combining both methods is recommended based on the available memory hits.
+[decision]      TOOL_CALL: search_knowledge({"query": "When to use dense vectors over BM25 and why combine both", "k": 5})
+[action]        → [artifact art:c8ddf33351726ecb, 6389 bytes] preview: {   "id": "mem:15ea5c16",   "descriptor": "When should dense vectors be preferred over BM25-style retrieval, and why is it recommended to combine b...   +art:c8ddf33351726ecb
+─── iter 2 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ○ g:e15ba8f7 — Synthesize an answer regarding when to use dense vectors over BM25 and why combining both methods is recommended based on the available memory hits.  attach=art:c8ddf33351726ecb
+[perception]    ○ g:f0dbd4b0 — Answer Done
+[attach]        art:c8ddf33351726ecb (6389 bytes)
+[decision]      ANSWER: Dense vectors and BM25-style (sparse) retrieval serve complementary roles in information retrieval, and they are best used together in production RAG systems to maximize accuracy.
+**When to prefer de...
+─── iter 3 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:e15ba8f7 — Synthesize an answer regarding when to use dense vectors over BM25 and why combining both methods is recommended based on the available memory hits.
+[perception]    ○ g:f0dbd4b0 — Answer Done  attach=art:c8ddf33351726ecb
+[attach]        art:c8ddf33351726ecb (6389 bytes)
+[decision]      ANSWER: Dense vectors and BM25-style (sparse) retrieval serve complementary roles in information retrieval, and they are best used together in production RAG systems to maximize accuracy.
+**When to prefer de...
+─── iter 4 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:e15ba8f7 — Synthesize an answer regarding when to use dense vectors over BM25 and why combining both methods is recommended based on the available memory hits.
+[perception]    ✓ g:f0dbd4b0 — Answer Done
+[done] all 2 goals satisfied
+══════════════════════════════════════════════════════════════════════════════
+FINAL: Dense vectors and BM25-style (sparse) retrieval serve complementary roles in information retrieval, and they are best used together in production RAG systems to maximize accuracy.
+**When to prefer dense vectors:**
+Dense vectors should be preferred when your query is conceptual or semantic in nature. Because dense embedding models are trained to place semantically similar texts close together in vector space, they excel at understanding the intent behind a query even when the exact keywords do not match. For example, a query like "Why do solar supports corrode near the sea?" is best handled by dense retrieval because the model can map the concepts of "corrosion," "solar supports," and "sea" to relevant documents that may use different terminology.
+**When to prefer BM25-style (sparse) retrieval:**
+Sparse retrieval is superior when your query relies on exact terms, such as specific product codes, technical identifiers, or precise jargon. Because sparse models operate on exact token matching, they are highly effective for queries like "ASTM B117 HDG Z275 FRP 6061-T6," where the specific characters and numbers are critical and semantic approximation would likely lead to irrelevant results.
+**Why combine both (Hybrid Retrieval):**
+It is recommended to combine both approaches in production because they cover each other's weaknesses:
+*   **Robustness:** Hybrid systems leverage the semantic breadth of dense vectors while maintaining the precision of sparse keyword matching.
+*   **Coverage:** This combination ensures that the system can successfully retrieve documents whether the user is asking a broad conceptual question or searching for a specific technical identifier.
+*   **Performance:** By using a fusion step to combine the results from both indices, production systems can provide a more comprehensive and reliable context to the LLM, significantly reducing the likelihood of missing critical information due to the limitations of a single retrieval method.
+══════════════════════════════════════════════════════════════════════════════

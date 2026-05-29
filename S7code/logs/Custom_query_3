@@ -1,0 +1,30 @@
+ui] accepted chat request 891c188f-b954-4c9d
+══════════════════════════════════════════════════════════════════════════════
+run 615e9134  ─  query: When a fresh agent process starts, how does it avoid beginning from zero on documents that were already ingested?
+══════════════════════════════════════════════════════════════════════════════
+[mcp] loaded 12 tools: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file', 'index_document', 'index_directory', 'search_knowledge']
+─── iter 1 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ○ g:9030570f — Explain how agent processes maintain state across runs to avoid re-ingesting documents
+[decision]      TOOL_CALL: search_knowledge({"query": "agent process state maintenance", "k": "5"})
+[action]        → [artifact art:31b29fcd2287520b, 12394 bytes] preview: {   "id": "mem:c1788ef4",   "descriptor": "Mechanism for fresh agent processes to resume document ingestion state",   "source": "user_query",   "c...   +art:31b29fcd2287520b
+─── iter 2 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ○ g:9030570f — Explain how agent processes maintain state across runs to avoid re-ingesting documents  attach=art:31b29fcd2287520b
+[perception]    ○ g:92101bf5 — Answer Done
+[attach]        art:31b29fcd2287520b (12394 bytes)
+[decision]      ANSWER: Agent processes maintain state across runs by persisting data to a local `state/` directory, which allows them to resume tasks without re-ingesting previously processed information. Specifically, the ...
+─── iter 3 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:9030570f — Explain how agent processes maintain state across runs to avoid re-ingesting documents
+[perception]    ○ g:92101bf5 — Answer Done  attach=art:31b29fcd2287520b
+[attach]        art:31b29fcd2287520b (12394 bytes)
+[decision]      ANSWER: Done. Agent processes avoid starting from zero by persisting their state to a local `state/` directory. This directory acts as a durable store where facts, preferences, and memory items are saved as J...
+─── iter 4 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:9030570f — Explain how agent processes maintain state across runs to avoid re-ingesting documents
+[perception]    ✓ g:92101bf5 — Answer Done
+[done] all 2 goals satisfied
+══════════════════════════════════════════════════════════════════════════════
+FINAL: Done. Agent processes avoid starting from zero by persisting their state to a local `state/` directory. This directory acts as a durable store where facts, preferences, and memory items are saved as JSON files, allowing the agent to load its previous context and resume ongoing objectives across different runs. Additionally, for larger data payloads, the agent uses a content-addressable artifact store under `state/artifacts/`, which keeps raw bytes separate from the primary memory state to maintain efficiency while ensuring that all necessary information remains accessible for future iterations.
+══════════════════════════════════════════════════════════════════════════════

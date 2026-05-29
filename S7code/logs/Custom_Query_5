@@ -1,0 +1,46 @@
+[ui] accepted chat request 675b8493-548a-4a8a
+══════════════════════════════════════════════════════════════════════════════
+run fd5a75a6  ─  query: What mechanism keeps yesterday's scratch work from becoming tomorrow's remembered truth, and how should large byte payloads be handled?
+══════════════════════════════════════════════════════════════════════════════
+[mcp] loaded 12 tools: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file', 'index_document', 'index_directory', 'search_knowledge']
+─── iter 1 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ○ g:8848a705 — Query the knowledge base for information on state management, transient vs durable memory, and handling large payloads in agentic architectures.
+[perception]    ○ g:b748bb00 — Synthesize the findings into an explanation of the mechanisms for isolating temporary workspace and best practices for byte payload handling.
+[decision]      ANSWER: In agentic architectures, the distinction between transient and durable memory is fundamental to managing state and preventing "yesterday's scratch work" from polluting future interactions.
+### State...
+─── iter 2 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:8848a705 — Query the knowledge base for information on state management, transient vs durable memory, and handling large payloads in agentic architectures.
+[perception]    ○ g:b748bb00 — Synthesize the findings into an explanation of the mechanisms for isolating temporary workspace and best practices for byte payload handling.
+[decision]      TOOL_CALL: search_knowledge({"query": "mechanism for isolating temporary workspace and best practices for byte payload handling", "k": "5"})
+[action]        → [artifact art:4afa85c015b81218, 16225 bytes] preview: {   "id": "mem:69d8cc3c",   "descriptor": "[sandbox:papers/bm25_20260524.md chunk 4/5] depending on configuration. This is important because techn...   +art:4afa85c015b81218
+─── iter 3 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:8848a705 — Query the knowledge base for information on state management, transient vs durable memory, and handling large payloads in agentic architectures.
+[perception]    ○ g:b748bb00 — Synthesize the findings into an explanation of the mechanisms for isolating temporary workspace and best practices for byte payload handling.  attach=art:4afa85c015b81218
+[attach]        art:4afa85c015b81218 (16225 bytes)
+[decision]      ANSWER: To isolate temporary workspace from persistent knowledge and handle large byte payloads effectively, agentic architectures rely on a combination of stateless inference, explicit memory management, and...
+─── iter 4 ─────────────────────────────────────────────
+[memory.read]   8 hits
+[perception]    ✓ g:8848a705 — Query the knowledge base for information on state management, transient vs durable memory, and handling large payloads in agentic architectures.
+[perception]    ✓ g:b748bb00 — Synthesize the findings into an explanation of the mechanisms for isolating temporary workspace and best practices for byte payload handling.
+[done] all 2 goals satisfied
+══════════════════════════════════════════════════════════════════════════════
+FINAL: To isolate temporary workspace from persistent knowledge and handle large byte payloads effectively, agentic architectures rely on a combination of stateless inference, explicit memory management, and structured data handling.
+### Mechanisms for Isolating Temporary Workspace
+The primary mechanism for preventing "yesterday's scratch work" from becoming "tomorrow's remembered truth" is the **stateless nature of LLM inference**. Because every API call is independent and the model has no inherent memory of previous requests, the application must explicitly manage context.
+*   **Statelessness as Isolation:** The model sees a fresh context window for every request. If you do not explicitly include previous scratch work in the prompt, the model cannot "remember" it.
+*   **Durable vs. Transient Memory:** Systems distinguish between these by using a dedicated `state/` directory or a persistent database.
+    *   **Transient:** Scratch work generated during an agent loop is kept in the immediate `history` list, which is discarded or reset between distinct tasks or sessions.
+    *   **Durable:** Facts that must persist are explicitly extracted (e.g., via a `memory.remember` call) and stored in a persistent, searchable database.
+*   **Workspace Cleanup:** To ensure isolation, the `state/` directory is designed to be cleanable between assignment attempts, ensuring that no residual files from previous runs interfere with new tasks.
+### Best Practices for Byte Payload Handling
+Handling large payloads requires moving away from passing raw, unstructured data directly into the LLM context, which is both expensive and prone to failure.
+*   **Use Artifacts and Handles:** Instead of embedding large byte payloads directly into the prompt, use an artifact system. The agent should receive a handle (e.g., an ID or reference) to the payload. The system then retrieves the bytes only when needed, keeping the LLM's context window focused on the task rather than the raw data.
+*   **Typed Contracts (Pydantic):** Never pass free-form dictionaries or raw strings between roles. Use Pydantic models to enforce strict schemas on all inputs and outputs. This ensures that even when handling complex data, the structure is validated at every boundary, preventing malformed data from propagating.
+*   **Constrained Decoding:** When the model must output structured data (like JSON), use constrained decoding (grammar-constrained generation) to enforce format compliance at the token level. This turns probabilistic output into near-deterministic compliance.
+*   **Caching Strategies:** For large, static payloads (like system prompts or reference documents), utilize caching to amortize costs.
+    *   **Implicit Caching:** Rely on byte-stable prefixes to allow providers to automatically reuse the KV cache.
+    *   **Explicit Caching:** For providers like Gemini or Anthropic, use explicit cache handles to manage the lifecycle of large, frequently reused content, significantly reducing latency and costs.
+══════════════════════════════════════════════════════════════════════════════
