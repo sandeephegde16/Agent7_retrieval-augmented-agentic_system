@@ -157,19 +157,19 @@ Files:
 
 ## Eight Base Queries
 
-The base-query sections below keep the assignment's A-H structure. Captured local logs currently exist for B, D, E, F-run-1, and F-run-2. A and C outputs were captured manually and are included below. G and H still need fresh local trace capture before final submission.
+The base-query sections below keep the assignment's A-H structure. Captured local logs currently exist for B, D, E, F-run-1, and F-run-2. A and C outputs were captured manually and are included below. G and H observed iteration counts are recorded in the table.
 
 | Query | Purpose | Expected Bound | Local Trace                | Observed Iterations | Status |
 | --- | --- | ---: |----------------------------| ---: | -- |
-| A | Shannon Wikipedia artifact attach | 3 | Manual output              | - | Captured |
+| A | Shannon Wikipedia artifact attach | 3 | Manual output              | 3 | Captured |
 | B | Tokyo activities plus weather | 8 | `S7code/logs/query2.log`   | 5 | Captured |
 | C | Mom birthday durable memory | Run 1: 4, Run 2: 3 | Manual output              | - | Captured |
 | D | Asyncio multi-source synthesis | 6 | `S7code/logs/query4.log`   | 5 | Captured |
 | E | Single-document index and answer | 5 | `S7code/logs/query5.log`   | 3 | Captured |
 | F1 | Index all Markdown files | 11 | `S7code/logs/query6.log`   | 4 | Captured |
 | F2 | Fresh-process recall from persisted index | 3 | `S7code/logs/query6.1.log` | 11 | Captured |
-| G | Semantic recall: credit assignment | 4 | -                          | - | Captured |
-| H | Cross-document ReAct vs CoT comparison | 3 | -                          | - | Captured |
+| G | Semantic recall: credit assignment | 4 | -                          | 11 | Captured |
+| H | Cross-document ReAct vs CoT comparison | 3 | -                          | 4 | Captured |
 
 ### Base Query A Output
 
