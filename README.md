@@ -453,11 +453,13 @@ Handling large payloads requires moving away from passing raw, unstructured data
 
 ## No-Corpus Comparison
 
-Not run yet.
+![No-corpus comparison](docs/no-corpus-comparison.png)
+
+The same five custom corpus queries were also tested with the indexed corpus unavailable. In that mode, the agent does not have retrieved paper chunks to ground the response, so the RAG-specific questions cannot be answered reliably. This comparison demonstrates that the successful custom-query answers above depend on the persisted corpus index rather than only on the base model.
 
 ## Video
 
-Pending.
+https://youtu.be/-tEAFThdI2E
 
 ## Operational Notes
 
